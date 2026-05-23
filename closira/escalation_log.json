@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp": "2026-05-23T19:34:03.949274",
+    "reason": "medical_question",
+    "triggering_message": "how to use medicine of botox",
+    "conversation_length": 10
+  },
+  {
+    "timestamp": "2026-05-23T19:36:02.831467",
+    "reason": "complaint",
+    "triggering_message": "complaint",
+    "conversation_length": 6
+  }
+]

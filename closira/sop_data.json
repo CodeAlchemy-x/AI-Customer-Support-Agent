@@ -1,0 +1,68 @@
+{
+  "business": {
+    "name": "Bloom Aesthetics Clinic",
+    "hours": "Monday to Saturday, 9 AM to 7 PM",
+    "closed_on": "Sundays and public holidays"
+  },
+  "services": [
+    {
+      "name": "Botox",
+      "price_from": 200,
+      "currency": "GBP",
+      "description": "Anti-wrinkle injections to smooth fine lines. Suitable for forehead, frown lines, and crow's feet.",
+      "duration_minutes": 30,
+      "downtime": "Minimal. Avoid strenuous exercise for 24 hours."
+    },
+    {
+      "name": "Dermal Fillers",
+      "price_from": 250,
+      "currency": "GBP",
+      "description": "Lip fillers, cheek enhancement, and jawline contouring using hyaluronic acid.",
+      "duration_minutes": 45,
+      "downtime": "Minor swelling for 24–48 hours is normal."
+    },
+    {
+      "name": "Consultation",
+      "price_from": 0,
+      "currency": "GBP",
+      "description": "Free in-person or virtual consultation with a qualified practitioner to discuss your goals and suitable treatments.",
+      "duration_minutes": 20,
+      "downtime": "None"
+    }
+  ],
+  "booking": {
+    "channels": ["WhatsApp", "Website"],
+    "cancellation_policy": "24-hour notice required for cancellations or rescheduling. Late cancellations may incur a fee.",
+    "deposit_required": false
+  },
+  "escalation_triggers": [
+    "complaint",
+    "medical question",
+    "pricing negotiation",
+    "more than 2 unanswered questions",
+    "angry or frustrated sentiment",
+    "explicit human agent request"
+  ],
+  "contact": {
+    "whatsapp": "Available via business WhatsApp",
+    "website": "Booking available on the clinic website"
+  },
+  "faqs": [
+    {
+      "q": "Is the consultation free?",
+      "a": "Yes, consultations at Bloom Aesthetics Clinic are completely free of charge."
+    },
+    {
+      "q": "How do I book an appointment?",
+      "a": "You can book via WhatsApp or through the clinic website."
+    },
+    {
+      "q": "What is the cancellation policy?",
+      "a": "We require at least 24 hours notice for any cancellation or rescheduling."
+    },
+    {
+      "q": "What are your opening hours?",
+      "a": "We are open Monday to Saturday from 9 AM to 7 PM. We are closed on Sundays."
+    }
+  ]
+}
