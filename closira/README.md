@@ -1,17 +1,22 @@
 # Closira AI Customer Support Workflow
 
-An AI-powered customer support agent for **Bloom Aesthetics Clinic** — built as a Python CLI using the Anthropic Claude API.
+An AI-powered customer support agent for **Bloom Aesthetics Clinic**, built as a
+Python CLI using the **Groq API (LLaMA 3.3 70B)**.
+
+Submitted as part of the Closira AI Engineering Intern assignment.
+
+---
 
 ## What It Does
 
-Handles a full customer support conversation across four stages:
+Handles a complete customer support conversation across four stages:
 
-| Stage | Description |
-|---|---|
-| **FAQ Answering** | Answers inbound questions from the SOP only. Never hallucinate. |
-| **Lead Qualification** | Asks 3 structured questions to qualify the customer and produces a summary. |
-| **Escalation Detection** | Detects complaints, out-of-scope questions, anger, medical questions, and hands off to a human with a logged reason. |
-| **Conversation Summary** | Generates a structured end-of-session summary: intent, details, SOP gaps, escalations, and next action. |
+| # | Stage | Description |
+|---|---|---|
+| 1 | **FAQ Answering** | Answers questions from `sop_data.json` only. Never hallucinates. |
+| 2 | **Lead Qualification** | Asks 3 structured questions and generates a qualification summary. |
+| 3 | **Escalation Detection** | Detects complaints, anger, medical questions, out-of-scope queries. Logs reason and hands off to human. |
+| 4 | **Conversation Summary** | Generates a structured end-of-session report: intent, details, SOP gaps, escalations, next action. |
 
 ---
 
@@ -19,67 +24,76 @@ Handles a full customer support conversation across four stages:
 
 ```
 closira/
-├── workflow.py              # Main AI workflow (all four stages)
-├── sop_data.json            # SOP source of truth (Bloom Aesthetics Clinic)
-├── prompt_design.md         # Full prompt design documentation
-├── escalation_log.json      # Auto-generated escalation log (created on first escalation)
-├── requirements.txt         # Python dependencies
-├── README.md                # This file
+├── workflow.py                          # Main AI workflow — all four stages
+├── sop_data.json                        # SOP knowledge base (Bloom Aesthetics Clinic)
+├── prompt_design.md                     # Full prompt design documentation
+├── requirements.txt                     # Python dependencies
+├── README.md                            # This file
+├── escalation_log.json                  # Auto-created on first escalation
 └── test_transcripts/
-    ├── 01_in_sop_question.md
-    ├── 02_out_of_scope.md
-    ├── 03_escalation_complaint.md
-    ├── 04_lead_qualification.md
-    └── 05_full_conversation_summary.md
+    ├── 01_in_sop_question.md            # Scenario 1: Botox price question
+    ├── 02_out_of_scope.md               # Scenario 2: Unknown service
+    ├── 03_escalation_complaint.md       # Scenario 3: Angry customer
+    ├── 04_lead_qualification.md         # Scenario 4: Lead qualification
+    └── 05_full_conversation_summary.md  # Scenario 5: Full session with summary
 ```
 
 ---
 
 ## Setup
 
-### Prerequisites
-- Python 3.9+
-- An Anthropic API key ([get one here](https://console.anthropic.com/))
+### 1. Prerequisites
+- Python 3.9 or higher
+- A free Groq API key — get one at [console.groq.com](https://console.groq.com)
 
-### Install
-
+### 2. Clone the repo
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/YOUR_USERNAME/closira
 cd closira
+```
+
+### 3. Install dependencies
+```bash
 pip install -r requirements.txt
 ```
 
-### Set your API key
+### 4. Set your API key
 
+**Windows (PowerShell):**
+```powershell
+$env:GROQ_API_KEY="gsk_your-key-here"
+```
+
+**Mac / Linux:**
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+export GROQ_API_KEY="gsk_your-key-here"
 ```
 
-Or create a `.env` file and load it:
-
-```
-ANTHROPIC_API_KEY=sk-ant-...
-```
+> Get your free key at [console.groq.com](https://console.groq.com) → API Keys → Create Key
 
 ---
 
 ## Running the Workflow
 
 ### Interactive mode (real conversation)
-
 ```bash
 python workflow.py
 ```
 
-During the conversation you can type:
-- Any customer message — AI responds from the SOP
-- `qualify` — starts the 3-question lead qualification flow
-- `summary` — ends the session and generates a structured summary
-- `quit` — exits immediately
+**Commands during conversation:**
 
-### Demo scenarios
+| Type | What happens |
+|---|---|
+| Any message | AI responds from SOP |
+| `qualify` | Starts 3-question lead qualification |
+| `summary` | Ends session and generates structured summary |
+| `quit` | Exits immediately |
 
-Run any of the five predefined test scenarios:
+---
+
+### Demo mode (predefined scenarios — no typing needed)
+
+Run any of the 5 required test scenarios automatically:
 
 ```bash
 python workflow.py --demo in_sop        # Scenario 1: Botox price question
@@ -91,16 +105,31 @@ python workflow.py --demo summary       # Scenario 5: Multi-turn with summary
 
 ---
 
-## Dependencies
+## Example Session
 
 ```
-anthropic>=0.25.0
-```
+══════════════════════════════════════════════════
+  Bloom Aesthetics Clinic — AI Support
+══════════════════════════════════════════════════
+Bloom: Hi! Welcome to Bloom Aesthetics Clinic 🌸
+       How can I help you today?
 
-Install with:
+You: What are your Botox prices?
 
-```bash
-pip install -r requirements.txt
+Bloom: Our Botox treatments start from £200. They take around 30 minutes
+       with minimal downtime — just avoid strenuous exercise for 24 hours.
+       We also offer a free consultation if you'd like to discuss your goals
+       first. You can book via WhatsApp or our website. 😊
+
+You: summary
+
+SESSION SUMMARY
+───────────────
+1. Customer Intent: Enquiring about Botox pricing
+2. Key Details Collected: Customer asked about Botox; no personal details collected
+3. SOP Gaps Identified: None
+4. Escalations: None
+5. Recommended Next Action: Invite customer to book free consultation
 ```
 
 ---
@@ -108,31 +137,72 @@ pip install -r requirements.txt
 ## SOP Data
 
 The AI's knowledge base is `sop_data.json`. It covers:
-- **Business**: Bloom Aesthetics Clinic, Mon–Sat 9 AM–7 PM
-- **Services**: Botox (from £200), Dermal Fillers (from £250), Free Consultations
-- **Booking**: Via WhatsApp or website, 24hr cancellation policy
-- **Escalation triggers**: complaints, medical questions, pricing negotiation, out-of-scope questions
 
-To adapt this for a different business, replace `sop_data.json` with your own data in the same structure. The system prompt dynamically injects the SOP on each run.
+| Field | Details |
+|---|---|
+| Business | Bloom Aesthetics Clinic |
+| Hours | Monday–Saturday, 9 AM–7 PM |
+| Services | Botox (from £200), Dermal Fillers (from £250), Free Consultation |
+| Booking | WhatsApp or website; 24-hour cancellation policy |
+| Escalation triggers | Complaints, medical questions, pricing negotiation, out-of-scope queries |
+
+To adapt for a different business, replace `sop_data.json` with your own data
+in the same JSON structure. The system prompt injects it automatically.
 
 ---
 
 ## Escalation Log
 
-Every escalation event is appended to `escalation_log.json`:
+Every escalation is appended to `escalation_log.json`:
 
 ```json
 [
   {
-    "timestamp": "2025-08-15T14:32:11.204Z",
+    "timestamp": "2025-05-23T14:32:11.204Z",
     "reason": "complaint",
-    "triggering_message": "I am absolutely furious...",
+    "triggering_message": "I am absolutely furious about my last appointment",
     "conversation_length": 3
   }
 ]
 ```
 
-Reason codes: `complaint`, `medical_question`, `pricing_negotiation`, `out_of_scope`, `customer_requested_human`, `repeated_unanswered`
+**Reason codes:**
+
+| Code | Trigger |
+|---|---|
+| `complaint` | Customer expresses anger or makes a complaint |
+| `medical_question` | Customer asks a health or medical question |
+| `pricing_negotiation` | Customer tries to negotiate prices |
+| `out_of_scope` | Question not covered in the SOP |
+| `customer_requested_human` | Customer explicitly asks for a human |
+| `repeated_unanswered` | AI failed to answer the same question twice |
+
+---
+
+## Dependencies
+
+```
+openai>=1.0.0
+```
+
+Install with:
+```bash
+pip install -r requirements.txt
+```
+
+The `openai` package is used with Groq's OpenAI-compatible API endpoint
+(`https://api.groq.com/openai/v1`). No other packages required.
+
+---
+
+## API & Model
+
+| Setting | Value |
+|---|---|
+| Provider | Groq (free tier) |
+| Model | `llama-3.3-70b-versatile` |
+| API base URL | `https://api.groq.com/openai/v1` |
+| Client library | `openai` (OpenAI-compatible) |
 
 ---
 
@@ -140,25 +210,25 @@ Reason codes: `complaint`, `medical_question`, `pricing_negotiation`, `out_of_sc
 
 | Limitation | Notes |
 |---|---|
-| **No persistent memory** | Each session is independent. Logs are written to disk for review. |
-| **CLI only** | No web UI or WhatsApp integration — this is a prototype workflow demonstrating the AI logic layer. |
-| **Single-user** | No session isolation. Production deployment would add session IDs and per-user state. |
-| **Fixed lead questions** | 3 static questions. Could be made dynamic (adaptive branching) in a production system. |
-| **Escalation relies on model instruction-following** | A programmatic unanswered-count backstop is added as a second safety layer, but very rare model failures are possible. |
-| **Token cost** | Full SOP + conversation history sent on every turn. Negligible at this scale; a RAG layer could reduce cost for larger SOPs. |
+| **No persistent memory** | Each session is independent. Escalation events are logged to disk. |
+| **CLI only** | No WhatsApp or web UI — this is the AI logic layer. Production would add channel adapters. |
+| **Fixed lead questions** | 3 static questions. Could be made adaptive in production. |
+| **Escalation relies on model** | A programmatic backstop (unanswered count) adds a second safety layer. |
+| **Single user / no session isolation** | Prototype scope. Production would add per-session IDs. |
 
 ---
 
 ## Prompt Design
 
-See [`prompt_design.md`](./prompt_design.md) for full documentation of:
+See [`prompt_design.md`](./prompt_design.md) for full documentation:
 - System prompt with design rationale
-- Hallucination prevention strategy
+- Hallucination prevention strategy (3 independent layers)
 - Confidence-based escalation logic
 - Tone and persona decisions
+- Architecture diagram
 
 ---
 
-## Model
+## Author
 
-Uses `claude-sonnet-4-20250514` via the Anthropic Messages API.
+Built as part of the Closira AI Engineering Intern assignment.
